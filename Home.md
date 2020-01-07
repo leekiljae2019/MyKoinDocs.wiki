@@ -42,11 +42,17 @@ Koin을 시작한다는 것은 KoinApplication 인스턴스를 GlobalContext로 
 모듈로 Koin 컨테이너를 시작하려면 아래와 같이 startKoin 함수를 사용한다.
 
 // start a KoinApplication in Global context
+
 startKoin {
+
     // declare used logger
+
     logger()
+
     // declare used modules
+
     modules(coffeeAppModule)
+
 }
 
 ## 1.6. Module DSL
