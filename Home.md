@@ -272,15 +272,14 @@ val myModule = module {
 }
 </pre></code>
 
-## 3.1. Using several modules
+## 3.2. Using several modules
 Component가 반드시 동일한 module에 있을 필요는 없다.  
 module은 정의를 구성하는 데 도움이 되는 논리적 공간이며 다른 모듈의 정의에 따라 달라질 수 있다. 
 Koin에서 모든 module에 대한 정의는 lazy init이 기본 값이다.
 
 별도의 module에 링크 된 component가 있는 예는 아래와 같다.
 
-<pre><code>
-// ComponentB <- ComponentA
+<pre><code>// ComponentB <- ComponentA
 class ComponentA()
 class ComponentB(val componentA : ComponentA)
 
@@ -292,19 +291,16 @@ val moduleA = module {
 val moduleB = module {
     // Singleton ComponentB with linked instance ComponentA
     single { ComponentB(get()) }
-}
-</pre></code>
+}</pre></code>
 
 위와 같이 moduleA module과  moduleB module을 분리하여 정의하여도 상호간에 조합 or 참조가 가능하다.
 
-<pre><code>
-// Start Koin with moduleA & moduleB
+<pre><code>// Start Koin with moduleA & moduleB
 startKoin{
     modules(moduleA,moduleB)
-}
-</pre></code>
+}</pre></code>
 
-## 3.2. module을 전략적으로 연결하기
+## 3.3. module을 전략적으로 연결하기
 기본적으로 module간의 정의가 lazy init이기 때문에 모듈을 사용하여 다른 전략 구현을 구현할 수 있다. 
 리포지토리 및 데이터 소스를 예로 들어 설명하면, 저장소에는 데이터 소스가 필요하며 데이터 소스는 로컬 또는 
 원격의 두 가지 방법으로 구현할 수 있다.
@@ -341,7 +337,7 @@ startKoin {
 }
 </pre></code>
 
-## 3.3. module 재정의
+## 3.4. module 재정의
 Koin에서는 기존 정의(type, name, path ...)를 재정의 할 수 없다. 
 시도하면 오류가 발생한다. (아래 예시는 오류 발생함.)
 <pre><code>
